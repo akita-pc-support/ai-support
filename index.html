@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI家庭教師・業務効率化サポート｜秋田市</title>
+  <meta name="description" content="秋田市で30年のSE経験を活かしたAI活用・業務効率化の個別指導。ChatGPT導入からExcel自動化まで、実務に直結したレッスンを1時間3,000円で提供。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─────────────────────────────── */
+    :root {
+      --navy:       #0d1f3c;
+      --navy-mid:   #152a50;
+      --navy-light: #1e3a6e;
+      --gold:       #c9a84c;
+      --gold-light: #e8c97a;
+      --cream:      #f8f5ef;
+      --white:      #ffffff;
+      --gray-100:   #f2f4f8;
+      --gray-300:   #c8d0dc;
+      --gray-500:   #8898aa;
+      --gray-700:   #4a5568;
+      --text-dark:  #1a2540;
+      --shadow-sm:  0 2px 12px rgba(13,31,60,0.08);
+      --shadow-md:  0 8px 32px rgba(13,31,60,0.14);
+      --shadow-lg:  0 20px 60px rgba(13,31,60,0.20);
+      --radius:     8px;
+      --transition: 0.3s ease;
+    }
+
+    /* ─── Reset & Base ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      color: var(--text-dark);
+      background: var(--cream);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── Utility ───────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.55rem, 3.5vw, 2.1rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+    .section-title span {
+      color: var(--gold);
+    }
+    .section-lead {
+      font-size: 1rem;
+      color: var(--gray-700);
+      line-height: 1.9;
+      max-width: 640px;
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 18px 0 28px;
+      border-radius: 2px;
+    }
+
+    /* ─── Header / Nav ──────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,31,60,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+    .nav-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+    }
+    .nav-logo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      display: block;
+    }
+    .nav-cta {
+      display: inline-block;
+      padding: 9px 22px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* ─── Hero ──────────────────────────────────────── */
+    .hero {
+      /* 確実に暗いネイビーを土台として敷く */
+      background-color: #0a1828;
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 72px;
+    }
+    /* 左側を確実に暗く保つオーバーレイ */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        /* 左側を深いネイビーで固定 */
+        linear-gradient(
+          105deg,
+          rgba(8,18,38,0.96) 0%,
+          rgba(10,24,48,0.90) 45%,
+          rgba(13,31,60,0.70) 72%,
+          rgba(13,31,60,0.30) 100%
+        ),
+        /* 右奥にゴールドのアクセント光 */
+        radial-gradient(ellipse at 85% 25%, rgba(201,168,76,0.18) 0%, transparent 52%),
+        /* 斜線テクスチャ */
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.015) 60px,
+          rgba(255,255,255,0.015) 61px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--cream);
+      clip-path: polygon(0 100%, 100% 100%, 100% 40%, 0 100%);
+      z-index: 1;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.40);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+      margin-bottom: 28px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.65rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.45;
+      margin-bottom: 24px;
+      max-width: 700px;
+      text-shadow:
+        0 2px 8px  rgba(0,0,0,0.55),
+        0 4px 24px rgba(0,0,0,0.35);
+    }
+    .hero-title .accent {
+      color: var(--gold-light);
+      display: inline;
+      text-shadow:
+        0 2px 8px  rgba(0,0,0,0.50),
+        0 0  18px  rgba(201,168,76,0.30);
+    }
+    .hero-sub {
+      font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+      color: rgba(255,255,255,0.90);
+      line-height: 1.85;
+      max-width: 560px;
+      margin-bottom: 40px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.60);
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 15px 34px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.45);
+    }
+    .btn-secondary {
+      display: inline-block;
+      padding: 15px 30px;
+      background: transparent;
+      color: var(--white);
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.07);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 52px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      border-left: 2px solid rgba(201,168,76,0.65);
+      padding-left: 18px;
+      background: rgba(0,0,0,0.22);
+      padding: 10px 18px;
+      border-radius: 0 6px 6px 0;
+    }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.50);
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.50);
+    }
+
+    /* ─── Section Base ──────────────────────────────── */
+    section { padding: 72px 0; }
+    section:nth-child(even) { background: var(--white); }
+
+    /* ─── Concept ───────────────────────────────────── */
+    .concept-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .concept-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .concept-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      color: rgba(201,168,76,0.15);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .concept-quote {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+    }
+    .concept-quote em {
+      font-style: normal;
+      color: var(--gold-light);
+    }
+    .concept-text p {
+      color: var(--gray-700);
+      font-size: 0.95rem;
+      line-height: 1.95;
+      margin-bottom: 14px;
+    }
+
+    /* ─── Strengths ─────────────────────────────────── */
+    .strengths { background: var(--gray-100) !important; }
+    .strength-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+    .strength-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 32px 26px;
+      border: 1px solid var(--gray-300);
+      border-top: 3px solid var(--gold);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .strength-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .strength-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+    }
+    .strength-card h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .strength-card p {
+      font-size: 0.88rem;
+      color: var(--gray-700);
+      line-height: 1.85;
+    }
+
+    /* ─── Services ──────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 40px;
+    }
+    .service-card {
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 32px 28px;
+      border: 1px solid var(--gray-300);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+    .service-card:last-child {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .service-body h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .service-body p {
+      font-size: 0.88rem;
+      color: var(--gray-700);
+      line-height: 1.88;
+    }
+    .service-tag {
+      display: inline-block;
+      background: rgba(13,31,60,0.08);
+      color: var(--navy-mid);
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── Pricing ───────────────────────────────────── */
+    .pricing { background: var(--navy) !important; }
+    .pricing .section-title { color: var(--white); }
+    .pricing .section-lead { color: rgba(255,255,255,0.65); }
+    .pricing-card {
+      margin-top: 48px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 16px;
+      padding: 48px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+      max-width: 720px;
+    }
+    .pricing-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+    .pricing-plan-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .pricing-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pricing-list li {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.78);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .pricing-list li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pricing-price-block {
+      text-align: center;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 12px;
+      padding: 32px 36px;
+      min-width: 200px;
+    }
+    .pricing-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.6rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .pricing-unit {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
+    .pricing-note {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+    }
+
+    /* ─── Profile ───────────────────────────────────── */
+    .profile-inner {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .profile-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 0 8px rgba(201,168,76,0.12);
+      margin: 0 auto;
+    }
+    .profile-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .profile-title {
+      font-size: 0.88rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+    .profile-text p {
+      font-size: 0.93rem;
+      color: var(--gray-700);
+      line-height: 1.95;
+      margin-bottom: 12px;
+    }
+    .profile-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .skill-chip {
+      background: var(--navy);
+      color: rgba(255,255,255,0.88);
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── Contact ───────────────────────────────────── */
+    .contact { background: var(--gray-100) !important; }
+    .contact-card {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--gray-300);
+      padding: 52px 48px;
+      max-width: 680px;
+      margin-top: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 24px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gray-300);
+      transition: all var(--transition);
+      text-decoration: none;
+      color: inherit;
+    }
+    .contact-method:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-sm);
+      background: rgba(201,168,76,0.04);
+    }
+    .contact-method-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .contact-method-icon.email { background: #e8f0fe; }
+    .contact-method-icon.x { background: #000; }
+    .contact-method-label {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+    .contact-method-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .contact-note {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      line-height: 1.8;
+      border-top: 1px solid var(--gray-300);
+      padding-top: 22px;
+    }
+
+    /* ─── Footer ────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 36px 0;
+      text-align: center;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 0.05em;
+    }
+    footer p + p {
+      margin-top: 6px;
+    }
+
+    /* ─── Animations ────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow  { animation: fadeUp 0.6s ease both; }
+    .hero-title    { animation: fadeUp 0.6s 0.12s ease both; }
+    .hero-sub      { animation: fadeUp 0.6s 0.22s ease both; }
+    .hero-buttons  { animation: fadeUp 0.6s 0.32s ease both; }
+    .hero-stats    { animation: fadeUp 0.6s 0.44s ease both; }
+
+    /* ─── Responsive ────────────────────────────────── */
+    @media (max-width: 680px) {
+      section { padding: 52px 0; }
+
+      .concept-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .strength-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-card:last-child {
+        grid-column: auto;
+        flex-direction: column;
+      }
+      .pricing-card {
+        grid-template-columns: 1fr;
+        padding: 36px 24px;
+        gap: 28px;
+      }
+      .pricing-price-block {
+        padding: 28px 24px;
+        min-width: auto;
+      }
+      .pricing-amount { font-size: 3rem; }
+      .profile-inner {
+        grid-template-columns: 1fr;
+      }
+      .profile-avatar { margin-bottom: 8px; }
+      .contact-card {
+        padding: 36px 24px;
+      }
+      .hero { padding: 64px 0 60px; }
+      .hero-stats { gap: 20px; }
+      .hero-buttons { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="container nav-inner">
+      <div class="nav-logo">
+        AI家庭教師・業務効率化サポート
+        <span>AKITA · SE 30 YEARS</span>
+      </div>
+      <a href="#contact" class="nav-cta">お問い合わせ</a>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-eyebrow">秋田市 ／ 個別指導 ／ AI活用</div>
+      <h1 class="hero-title">
+        秋田の業務を、<br class="sp-br" />
+        AIで<span class="accent">速く</span>する。<br />
+        30年のSE経験が教える、<br />
+        本当に<span class="accent">動くAI活用術</span>
+      </h1>
+      <p class="hero-sub">
+        ChatGPTやExcel自動化を「なんとなく試す」から、<br />
+        「確実に業務で使える」に変える。<br />
+        現場を30年歩んだエンジニアが、あなたの仕事に合わせて教えます。
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">無料でお問い合わせ</a>
+        <a href="#services" class="btn-secondary">サービスを見る</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">30<span style="font-size:1.2rem">年</span></div>
+          <div class="hero-stat-label">システムエンジニア経験</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">3<span style="font-size:1.2rem">種</span></div>
+          <div class="hero-stat-label">SE領域（営業・製造・インフラ）</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">¥3,000<span style="font-size:1rem">/h</span></div>
+          <div class="hero-stat-label">明朗会計・1時間単位</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Concept ── -->
+  <section id="concept">
+    <div class="container">
+      <div class="concept-inner">
+        <div class="concept-card">
+          <p class="concept-quote">
+            AIは魔法じゃない。<br />
+            <em>ちゃんと使えば、<br />確実に動く道具だ。</em>
+          </p>
+        </div>
+        <div class="concept-text">
+          <span class="section-label">Concept</span>
+          <h2 class="section-title">「使えない」のではなく、<br /><span>使い方を知らない</span>だけ</h2>
+          <div class="divider"></div>
+          <p>
+            AIツールへの期待が高まる一方、「触ってみたけど使えなかった」「業務にどう活かせばわからない」という声をよく聞きます。
+          </p>
+          <p>
+            それは、AIが難しいのではなく、<strong>あなたの業務に合った使い方を教えてもらえていない</strong>だけです。30年にわたりシステム開発・構築の現場を歩んだ経験を活かし、抽象的な説明ではなく、あなたの仕事に直結した実践的な指導を行います。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Strengths ── -->
+  <section id="strengths" class="strengths">
+    <div class="container">
+      <span class="section-label">Why Choose Me</span>
+      <h2 class="section-title">現場を知るSEだから<br />できる<span>3つの強み</span></h2>
+      <div class="divider"></div>
+      <p class="section-lead">
+        30年間、営業SE・製造業SE・インフラSEとして多様な現場を経験。技術の「理論」ではなく「実務への落とし込み方」を知っています。
+      </p>
+      <div class="strength-grid">
+        <div class="strength-card">
+          <div class="strength-icon">🏭</div>
+          <h3>現場に即した<br />実践的な指導</h3>
+          <p>
+            教科書的な説明ではなく、実際の業務フローに合わせてAI活用法を提案。「明日から使える」ことを最優先にします。
+          </p>
+        </div>
+        <div class="strength-card">
+          <div class="strength-icon">🔧</div>
+          <h3>技術と業務を<br />つなぐ翻訳力</h3>
+          <p>
+            VB・SQL Server・MQL4など多様な技術経験があるからこそ、専門用語を平易な言葉に翻訳し、わかりやすく伝えます。
+          </p>
+        </div>
+        <div class="strength-card">
+          <div class="strength-icon">🎯</div>
+          <h3>あなたの課題に<br />特化した個別対応</h3>
+          <p>
+            マニュアル通りの講座ではなく、あなたの業種・職種・課題に合わせた完全オーダーメイドの個別指導を提供します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ── -->
+  <section id="services">
+    <div class="container">
+      <span class="section-label">Services</span>
+      <h2 class="section-title">サービス内容</h2>
+      <div class="divider"></div>
+      <p class="section-lead">
+        AIによるExcel自動化・プログラミングの個別指導まで。あなたの「困った」を解決します。
+      </p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <div class="service-num">01</div>
+            <span class="service-tag">AI活用</span>
+          </div>
+          <div class="service-body">
+            <h3>ChatGPT等AI導入・<br />活用レッスン</h3>
+            <p>
+              ChatGPT・Claude・Copilot・Geminiなどの生成AIを業務に活かすための実践指導。AIへの「うまい頼み方」から、社内文書作成・メール対応・情報収集への応用まで丁寧に教えます。
+            </p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div>
+            <div class="service-num">02</div>
+            <span class="service-tag">自動化</span>
+          </div>
+          <div class="service-body">
+            <h3>AI×Excelによる<br />業務自動化支援</h3>
+            <p>
+              ExcelマクロやVBAのコードをAIに書かせる活用法を指導。繰り返し作業・集計・レポート作成などを自動化し、作業時間を大幅に削減します。
+            </p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div>
+            <div class="service-num">03</div>
+            <span class="service-tag">個別指導</span>
+          </div>
+          <div class="service-body">
+            <h3>プログラミング・ITスキルの個別指導</h3>
+            <p>
+              VBA・SQL・MQL4（FXシステムトレード）など、実務で使えるプログラミングスキルを個別に指導。「コードを書いたことがない」方から「もう少し深めたい」方まで、レベルに合わせて対応します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Custom Manual Highlight ── -->
+  <section style="background: var(--cream); padding: 64px 0;">
+    <div class="container">
+      <div style="
+        background: var(--white);
+        border: 1px solid var(--gray-300);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+      ">
+        <!-- 上部アクセントバー -->
+        <div style="
+          background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+          padding: 14px 40px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        ">
+          <span style="font-size: 1.1rem;">📋</span>
+          <span style="
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+          ">Original Manual Service</span>
+        </div>
+        <!-- 本文エリア -->
+        <div style="padding: 44px 40px; display: flex; gap: 44px; align-items: flex-start; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 240px;">
+            <h2 style="
+              font-family: 'Noto Serif JP', serif;
+              font-size: clamp(1.2rem, 3vw, 1.55rem);
+              font-weight: 700;
+              color: var(--navy);
+              line-height: 1.55;
+              margin-bottom: 16px;
+            ">あなたの「やりたい」を形にする、<br /><span style="color: var(--gold);">世界に一つだけの手順書</span>を作成します。</h2>
+            <div style="width: 48px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); margin-bottom: 22px; border-radius: 2px;"></div>
+            <p style="font-size: 0.93rem; color: var(--gray-700); line-height: 1.95; margin-bottom: 14px;">
+              既製品のマニュアルをお渡しするのではなく、まずお客様の「やってみたいこと」を丁寧にヒアリング。その業務に直結した<strong>「専用の操作手順資料」</strong>を、レッスン時間内にその場でAIを活用して作成します。
+            </p>
+            <p style="font-size: 0.93rem; color: var(--gray-700); line-height: 1.95;">
+              受け取った資料はすぐに業務で使えるもの。「あとで読み返せる自分専用の参考書」として、レッスン終了後もお役立ていただけます。
+            </p>
+          </div>
+          <!-- 右側：特徴リスト -->
+          <div style="flex-shrink: 0; min-width: 220px; max-width: 280px;">
+            <div style="
+              background: var(--gray-100);
+              border-radius: 10px;
+              padding: 24px 26px;
+              border: 1px solid var(--gray-300);
+            ">
+              <p style="
+                font-family: 'Noto Serif JP', serif;
+                font-size: 0.85rem;
+                font-weight: 700;
+                color: var(--navy);
+                margin-bottom: 16px;
+                letter-spacing: 0.02em;
+              ">他と違う3つのポイント</p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 13px;">
+                <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--gray-700); line-height: 1.65;">
+                  <span style="color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px;">✦</span>
+                  あなたの業務に<strong>完全特化</strong>した内容
+                </li>
+                <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--gray-700); line-height: 1.65;">
+                  <span style="color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px;">✦</span>
+                  レッスン<strong>時間内</strong>に作成・お渡し
+                </li>
+                <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--gray-700); line-height: 1.65;">
+                  <span style="color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px;">✦</span>
+                  専門用語なし・<strong>すぐ使える</strong>表現
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Pricing ── -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <span class="section-label" style="color: var(--gold-light);">Pricing</span>
+      <h2 class="section-title">料金体系</h2>
+      <div class="divider"></div>
+      <p class="section-lead">
+        わかりやすい1時間単位の明朗会計。まずはご相談だけでも構いません。
+      </p>
+      <div class="pricing-card">
+        <div>
+          <span class="pricing-badge">明朗会計</span>
+          <p class="pricing-plan-name">個別指導（1時間）</p>
+          <ul class="pricing-list">
+            <li>AI活用レッスン・ChatGPT導入支援</li>
+            <li>Excel×AI自動化の構築サポート</li>
+            <li>プログラミング個別指導（VBA・SQL・MQL4等）</li>
+            <li>オンライン対応可（Zoom等）</li>
+            <li>事前の無料相談でニーズを確認</li>
+          </ul>
+        </div>
+        <div class="pricing-price-block">
+          <div class="pricing-amount">¥3,000</div>
+          <div class="pricing-unit">1時間あたり（税込）</div>
+          <a href="#contact" class="btn-primary" style="display:block; margin-top: 22px; font-size: 0.88rem; padding: 12px 20px;">お問い合わせ</a>
+        </div>
+      </div>
+      <p class="pricing-note">※ まずはお気軽にご相談ください。内容・時間・回数は柔軟にご相談いただけます。</p>
+    </div>
+  </section>
+
+  <!-- ── Profile ── -->
+  <section id="profile">
+    <div class="container">
+      <span class="section-label">Profile</span>
+      <h2 class="section-title">講師プロフィール</h2>
+      <div class="divider"></div>
+      <div class="profile-inner">
+        <div>
+          <div class="profile-avatar">👨‍💻</div>
+        </div>
+        <div>
+          <p class="profile-name">伊藤 公明</p>
+          <p class="profile-title">システムエンジニア歴30年以上 ／ 秋田市在住</p>
+          <div class="profile-text">
+            <p>
+              営業SE・製造業SE・インフラSEとして、多岐にわたる現場でシステム開発・構築・運用に携わってきました。販売管理・生産管理・ネットワーク基盤など、幅広い業種のIT課題に向き合ってきた経験が、私の最大の強みです。
+            </p>
+            <p>
+              近年の生成AIの急速な進化を目の当たりにし、「この技術を、地元・秋田の事業者の方々に本当に役立てていただきたい」という思いでこのサービスを立ち上げました。AIは難しいものではなく、正しく使えば確実に業務を変える道具です。
+            </p>
+          </div>
+          <div class="profile-skills">
+            <span class="skill-chip">VB / VBA</span>
+            <span class="skill-chip">SQL Server</span>
+            <span class="skill-chip">MQL4</span>
+            <span class="skill-chip">Excel自動化</span>
+            <span class="skill-chip">ChatGPT</span>
+            <span class="skill-chip">インフラ設計</span>
+            <span class="skill-chip">システム開発</span>
+            <span class="skill-chip">業務改善</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Local Support ── -->
+  <section id="local-support" style="background: var(--navy); padding: 56px 0;">
+    <div class="container">
+      <div style="
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(201,168,76,0.30);
+        border-left: 4px solid var(--gold);
+        border-radius: 12px;
+        padding: 40px 44px;
+        flex-wrap: wrap;
+      ">
+        <div style="font-size: 2.6rem; flex-shrink: 0;">📍</div>
+        <div style="flex: 1; min-width: 220px;">
+          <span style="
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.80rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 8px;
+          ">地域密着サポート</span>
+          <p style="
+            color: rgba(255,255,255,0.88);
+            font-size: 0.97rem;
+            line-height: 1.90;
+            margin: 0;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.40);
+          ">
+            秋田市内・近郊限定で、パソコン設定やWi-Fi構築などの<strong style="color: var(--gold-light);">訪問サポート</strong>も承っております。<br />
+            地域に根ざしたITパートナーとして、お気軽にご相談ください。
+          </p>
+        </div>
+        <div style="flex-shrink: 0;">
+          <a href="https://akita-pc-support.github.io/pc-support/"
+             target="_blank" rel="noopener"
+             style="
+               display: inline-block;
+               padding: 14px 26px;
+               background: var(--gold);
+               color: var(--navy);
+               font-weight: 700;
+               font-size: 0.88rem;
+               border-radius: var(--radius);
+               letter-spacing: 0.03em;
+               white-space: nowrap;
+               box-shadow: 0 4px 18px rgba(201,168,76,0.35);
+               transition: background 0.3s ease, transform 0.3s ease;
+             "
+             onmouseover="this.style.background='#e8c97a'; this.style.transform='translateY(-2px)';"
+             onmouseout="this.style.background='#c9a84c'; this.style.transform='translateY(0)';"
+          >パソコン設定サポートの詳細を見る →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">お問い合わせ</h2>
+      <div class="divider"></div>
+      <p class="section-lead">
+        ご相談・ご質問はお気軽に。まずは「こんなことが困っている」だけでも構いません。
+      </p>
+      <div class="contact-card">
+        <div class="contact-methods">
+          <a id="email-btn" href="#" class="contact-method">
+            <div class="contact-method-icon email">📧</div>
+            <div>
+              <div class="contact-method-label">メール</div>
+              <div class="contact-method-value" id="email-display">akita.pc.support.h＠gmail.com</div>
+            </div>
+          </a>
+          <a href="https://x.com/it_ai12912" target="_blank" rel="noopener" class="contact-method">
+            <div class="contact-method-icon x" style="color: #fff; font-weight: 900; font-size: 1rem;">𝕏</div>
+            <div>
+              <div class="contact-method-label">X（旧Twitter）</div>
+              <div class="contact-method-value">@it_ai12912</div>
+            </div>
+          </a>
+        </div>
+        <p class="contact-note">
+          メールは通常1〜2営業日以内にご返信いたします。お急ぎの場合はXのDMもご利用ください。いただいた情報は、ご相談の対応以外には使用しません。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      var u = 'akita.pc.support.h';
+      var d = 'gmail.com';
+      var addr = u + '@' + d;
+      var btn = document.getElementById('email-btn');
+      var disp = document.getElementById('email-display');
+      if (btn)  btn.href = 'mailto:' + addr;
+      if (disp) disp.textContent = addr;
+    })();
+  </script>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <p>AI家�

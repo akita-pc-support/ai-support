@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お問い合わせありがとうございます｜AI家庭教師・業務効率化サポート</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:       #0d1f3c;
+      --navy-mid:   #152a50;
+      --navy-light: #1e3a6e;
+      --gold:       #c9a84c;
+      --gold-light: #e8c97a;
+      --cream:      #f8f5ef;
+      --white:      #ffffff;
+      --gray-300:   #c8d0dc;
+      --gray-500:   #8898aa;
+      --gray-700:   #4a5568;
+      --radius:     8px;
+      --transition: 0.3s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: rgba(13,31,60,0.97);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      padding: 0 20px;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      height: 62px;
+    }
+    .nav-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .nav-logo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      display: block;
+    }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(105deg, rgba(8,18,38,0.96) 0%, rgba(10,24,48,0.80) 50%, rgba(13,31,60,0.60) 100%),
+        radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.14) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(255,255,255,0.013) 60px, rgba(255,255,255,0.013) 61px);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.30);
+      border-radius: 20px;
+      padding: 64px 56px;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* チェックアイコン */
+    .check-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      font-size: 2.2rem;
+      box-shadow: 0 0 0 12px rgba(201,168,76,0.14), 0 8px 28px rgba(201,168,76,0.30);
+      animation: popIn 0.5s 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.80rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.4rem, 4vw, 1.85rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.5;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.40);
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 0 auto 28px;
+      border-radius: 2px;
+    }
+    .message {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.95;
+      margin-bottom: 14px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    }
+    .reply-note {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.30);
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      line-height: 1.7;
+    }
+
+    /* ボタン群 */
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 30px;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      box-shadow: 0 4px 18px rgba(201,168,76,0.35);
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(201,168,76,0.45);
+    }
+    .btn-secondary {
+      display: inline-block;
+      padding: 14px 28px;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      font-size: 0.92rem;
+      border: 1.5px solid rgba(255,255,255,0.30);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.07);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: rgba(8,18,38,0.80);
+      padding: 24px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    footer p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.32);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 48px 28px; }
+      .btn-group { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="nav-logo">
+        AI家庭教師・業務効率化サポート
+        <span>AKITA · SE 30 YEARS</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="check-circle">✓</div>
+      <span class="label">Thank You</span>
+      <h1>お問い合わせ、<br />ありがとうございます。</h1>
+      <div class="divider"></div>
+      <p class="message">
+        内容を確認のうえ、担当者よりご連絡いたします。<br />
+        もうしばらくお待ちいただけますと幸いです。
+      </p>
+      <span class="reply-note">
+        📬 通常1〜2営業日以内にメールにてご返信いたします。<br />
+        お急ぎの場合は X（@it_ai12912）のDMもご利用ください。
+      </span>
+      <div class="btn-group">
+        <a href="https://akita-pc-support.github.io/pc-support/" class="btn-primary">トップページへ戻る</a>
+        <a href="https://x.com/it_ai12912" target="_blank" rel="noopener" class="btn-secondary">X でフォローする</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>AI家庭教師・業務効率化サポート ／ 秋田市</p>
+    <p>© 2026 伊藤 公明. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
